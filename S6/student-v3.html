@@ -4542,7 +4542,7 @@ function sessView(n){const s=SESS[+n-1];if(!s)return planView();if(ROLE==='cls')
  $('#ph').onclick=()=>{window.PRESET=presetHW(s);location.hash='#assign'}}
 
 /* ---------- 布置作业 ---------- */
-function stuBase(){return ST.stuUrl||new URL('student-v3.html',location.href).href}
+function stuBase(){/*hwStu*/const o=new URL('student-v3.html',location.href).href;return ST.stuUrl&&ST.stuUrl!==o?ST.stuUrl:'https://claudecat30-sys.github.io/SeeItAndSayIt_cn_s6_stu/S6/student-v3.html'}
 function assignView(){setTop('布置作业','#home');const pre=window.PRESET||{t:'',it:[]};window.PRESET=null;
  const has=(k,f)=>pre.it.some(x=>x.k===k&&f(x));
  const hwOpts=[...Object.entries(BOOKS.ha.hw).map(([k,r])=>['ha',k,r]),...Object.entries(BOOKS.hb.hw).map(([k,r])=>['hb',k,r])].sort((a,b)=>(a[1]==='R'?4.5:+a[1])-(b[1]==='R'?4.5:+b[1]));
